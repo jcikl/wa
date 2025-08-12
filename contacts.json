@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1",
+    "name": "张三",
+    "phone": "1234567890",
+    "email": "zhangsan@example.com",
+    "company": "ABC公司",
+    "department": "销售部",
+    "status": "active",
+    "tags": ["客户", "VIP"],
+    "notes": "重要客户，需要定期跟进"
+  },
+  {
+    "id": "2",
+    "name": "李四",
+    "phone": "0987654321",
+    "email": "lisi@example.com",
+    "company": "XYZ公司",
+    "department": "市场部",
+    "status": "active",
+    "tags": ["潜在客户"],
+    "notes": "对新产品感兴趣"
+  },
+  {
+    "id": "3",
+    "name": "王五",
+    "phone": "1122334455",
+    "email": "wangwu@example.com",
+    "company": "DEF公司",
+    "department": "技术部",
+    "status": "active",
+    "tags": ["合作伙伴"],
+    "notes": "技术合作项目"
+  },
+  {
+    "id": "4",
+    "name": "赵六",
+    "phone": "5566778899",
+    "email": "zhaoliu@example.com",
+    "company": "GHI公司",
+    "department": "财务部",
+    "status": "inactive",
+    "tags": ["老客户"],
+    "notes": "暂时无合作需求"
+  },
+  {
+    "id": "5",
+    "name": "孙七",
+    "phone": "9988776655",
+    "email": "sunqi@example.com",
+    "company": "JKL公司",
+    "department": "人事部",
+    "status": "active",
+    "tags": ["新客户"],
+    "notes": "首次接触，需要了解需求"
+  }
+]

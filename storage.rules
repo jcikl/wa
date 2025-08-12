@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // 用户只能访问自己的文件
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // 媒体文件访问规则
+    match /media/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // 默认拒绝所有访问
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

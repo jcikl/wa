@@ -1,0 +1,24 @@
+[
+  {
+    "id": "session_1755019564414",
+    "name": "批量发送_8/13/2025, 1:26:04 AM",
+    "startTime": "2025-08-12T17:26:04.464Z",
+    "totalContacts": 3,
+    "sentCount": 0,
+    "failedCount": 0,
+    "status": "running",
+    "templateId": "2",
+    "message": "34234"
+  },
+  {
+    "id": "session_1755020327486",
+    "name": "批量发送_8/13/2025, 1:38:47 AM",
+    "startTime": "2025-08-12T17:38:47.486Z",
+    "totalContacts": 2,
+    "sentCount": 0,
+    "failedCount": 0,
+    "status": "running",
+    "templateId": "IkMd3U9XR3nYhRDVasGI",
+    "message": "123"
+  }
+]

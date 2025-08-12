@@ -1,0 +1,45 @@
+{
+  "whatsapp": {
+    "connection": {
+      "timeout": 30000,
+      "loginTimeout": 120000,
+      "retryAttempts": 3
+    },
+    "messaging": {
+      "defaultDelay": 5000,
+      "maxConcurrent": 1,
+      "batchSize": 10,
+      "maxRetries": 2
+    },
+    "safety": {
+      "maxMessagesPerHour": 50,
+      "maxMessagesPerDay": 200,
+      "randomizeDelay": true,
+      "delayVariation": 2000
+    }
+  },
+  "contacts": {
+    "defaultFile": "contacts.json",
+    "backupEnabled": true,
+    "autoValidate": true
+  },
+  "templates": {
+    "defaultFile": "message-templates.json",
+    "variables": {
+      "name": "{{name}}",
+      "phone": "{{phone}}",
+      "company": "{{company}}",
+      "date": "{{date}}"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "blast-logs.json",
+    "console": true
+  },
+  "export": {
+    "format": "csv",
+    "includeTimestamps": true,
+    "includeStatus": true
+  }
+}

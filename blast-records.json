@@ -1,0 +1,64 @@
+[
+  {
+    "id": "record_1755019564464_0",
+    "contactName": "张三",
+    "contactPhone": "13800138001",
+    "message": "34234",
+    "status": "success",
+    "sendTime": "2025-08-12T17:26:09.491Z",
+    "templateId": "2",
+    "templateName": "模板2",
+    "retryCount": 0,
+    "sessionId": "session_1755019564414"
+  },
+  {
+    "id": "record_1755019564464_1",
+    "contactName": "李四",
+    "contactPhone": "13800138002",
+    "message": "34234",
+    "status": "failed",
+    "sendTime": "2025-08-12T17:26:14.507Z",
+    "templateId": "2",
+    "templateName": "模板2",
+    "retryCount": 0,
+    "sessionId": "session_1755019564414",
+    "errorMessage": "网络连接超时"
+  },
+  {
+    "id": "record_1755019564464_2",
+    "contactName": "王五",
+    "contactPhone": "13800138003",
+    "message": "34234",
+    "status": "failed",
+    "sendTime": "2025-08-12T17:26:19.488Z",
+    "templateId": "2",
+    "templateName": "模板2",
+    "retryCount": 0,
+    "sessionId": "session_1755019564414",
+    "errorMessage": "网络连接超时"
+  },
+  {
+    "id": "record_1755020327486_0",
+    "contactName": "Fiona",
+    "contactPhone": "601157288278",
+    "message": "123",
+    "status": "success",
+    "sendTime": "2025-08-12T17:38:52.361Z",
+    "templateId": "IkMd3U9XR3nYhRDVasGI",
+    "templateName": "模板IkMd3U9XR3nYhRDVasGI",
+    "retryCount": 0,
+    "sessionId": "session_1755020327486"
+  },
+  {
+    "id": "record_1755020327486_1",
+    "contactName": "Peter",
+    "contactPhone": "601157288278",
+    "message": "123",
+    "status": "success",
+    "sendTime": "2025-08-12T17:38:59.264Z",
+    "templateId": "IkMd3U9XR3nYhRDVasGI",
+    "templateName": "模板IkMd3U9XR3nYhRDVasGI",
+    "retryCount": 0,
+    "sessionId": "session_1755020327486"
+  }
+]

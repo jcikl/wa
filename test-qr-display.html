@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR码显示测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .qr-section {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.connecting { background-color: #fff3cd; color: #856404; }
+        .status.qr-ready { background-color: #d1ecf1; color: #0c5460; }
+        .status.connected { background-color: #d4edda; color: #155724; }
+        .status.error { background-color: #f8d7da; color: #721c24; }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WhatsApp Web QR码显示测试</h1>
+        <p>这个页面用于测试前端是否能正确显示WhatsApp Web的QR码。</p>
+        
+        <div class="qr-section">
+            <h3>连接状态</h3>
+            <div id="status" class="status">未连接</div>
+            
+            <div>
+                <button id="connectBtn" onclick="connectWhatsApp()">连接WhatsApp Web</button>
+                <button id="statusBtn" onclick="checkStatus()" disabled>检查状态</button>
+                <button id="disconnectBtn" onclick="disconnectWhatsApp()" disabled>断开连接</button>
+            </div>
+        </div>
+        
+        <div class="qr-section" id="qrSection" style="display: none;">
+            <h3>扫描QR码</h3>
+            <div class="qr-code" id="qrCode">
+                <div>QR码加载中...</div>
+            </div>
+            <p>使用手机WhatsApp扫描此QR码完成登录</p>
+        </div>
+        
+        <div class="qr-section">
+            <h3>测试数据</h3>
+            <p>这里显示一个模拟的QR码数据用于测试显示效果：</p>
+            <div class="qr-code">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" alt="测试QR码">
+            </div>
+            <p><small>这是一个1x1像素的透明PNG图像，用于测试base64图像显示功能</small></p>
+        </div>
+    </div>
+
+    <script>
+        let currentStatus = 'disconnected';
+        let qrCodeData = null;
+        let isConnecting = false;
+
+        function updateStatus(status, message = '') {
+            currentStatus = status;
+            const statusElement = document.getElementById('status');
+            const connectBtn = document.getElementById('connectBtn');
+            const statusBtn = document.getElementById('statusBtn');
+            const disconnectBtn = document.getElementById('disconnectBtn');
+            const qrSection = document.getElementById('qrSection');
+
+            // 更新状态显示
+            statusElement.className = `status ${status}`;
+            statusElement.textContent = message || getStatusText(status);
+
+            // 更新按钮状态
+            switch (status) {
+                case 'disconnected':
+                    connectBtn.disabled = false;
+                    statusBtn.disabled = true;
+                    disconnectBtn.disabled = true;
+                    qrSection.style.display = 'none';
+                    break;
+                case 'connecting':
+                    connectBtn.disabled = true;
+                    statusBtn.disabled = true;
+                    disconnectBtn.disabled = true;
+                    qrSection.style.display = 'none';
+                    break;
+                case 'qr_ready':
+                    connectBtn.disabled = true;
+                    statusBtn.disabled = false;
+                    disconnectBtn.disabled = false;
+                    qrSection.style.display = 'block';
+                    break;
+                case 'connected':
+                    connectBtn.disabled = true;
+                    statusBtn.disabled = false;
+                    disconnectBtn.disabled = false;
+                    qrSection.style.display = 'none';
+                    break;
+                case 'error':
+                    connectBtn.disabled = false;
+                    statusBtn.disabled = true;
+                    disconnectBtn.disabled = true;
+                    qrSection.style.display = 'none';
+                    break;
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'disconnected': return '未连接';
+                case 'connecting': return '连接中...';
+                case 'qr_ready': return '等待扫描QR码';
+                case 'connected': return '已连接';
+                case 'error': return '连接错误';
+                default: return '未知状态';
+            }
+        }
+
+        function updateQRCode(qrData) {
+            if (qrData) {
+                const qrCodeElement = document.getElementById('qrCode');
+                qrCodeElement.innerHTML = `<img src="${qrData}" alt="WhatsApp Web QR码">`;
+            }
+        }
+
+        async function connectWhatsApp() {
+            if (isConnecting) return;
+            
+            isConnecting = true;
+            updateStatus('connecting', '正在连接...');
+            
+            try {
+                const response = await fetch('/api/whatsapp/connect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ action: 'connect' })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStatus('qr_ready', '连接进程已启动，等待QR码...');
+                    
+                    // 开始轮询状态
+                    startStatusPolling();
+                } else {
+                    throw new Error(data.message || '连接失败');
+                }
+            } catch (error) {
+                console.error('连接失败:', error);
+                updateStatus('error', `连接失败: ${error.message}`);
+            } finally {
+                isConnecting = false;
+            }
+        }
+
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/whatsapp/connect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ action: 'status' })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStatus(data.status);
+                    
+                    if (data.qrCode && data.status === 'qr_ready') {
+                        qrCodeData = data.qrCode;
+                        updateQRCode(qrCodeData);
+                    }
+                } else {
+                    console.error('状态检查失败:', data.message);
+                }
+            } catch (error) {
+                console.error('状态检查失败:', error);
+            }
+        }
+
+        async function disconnectWhatsApp() {
+            try {
+                const response = await fetch('/api/whatsapp/connect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ action: 'disconnect' })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStatus('disconnected', '已断开连接');
+                    qrCodeData = null;
+                    stopStatusPolling();
+                } else {
+                    console.error('断开连接失败:', data.message);
+                }
+            } catch (error) {
+                console.error('断开连接失败:', error);
+            }
+        }
+
+        let statusPollingInterval = null;
+
+        function startStatusPolling() {
+            if (statusPollingInterval) {
+                clearInterval(statusPollingInterval);
+            }
+            
+            statusPollingInterval = setInterval(async () => {
+                if (currentStatus === 'disconnected' || currentStatus === 'error') {
+                    stopStatusPolling();
+                    return;
+                }
+                
+                await checkStatus();
+            }, 2000); // 每2秒检查一次
+        }
+
+        function stopStatusPolling() {
+            if (statusPollingInterval) {
+                clearInterval(statusPollingInterval);
+                statusPollingInterval = null;
+            }
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatus('disconnected');
+        });
+
+        // 页面卸载时清理
+        window.addEventListener('beforeunload', () => {
+            stopStatusPolling();
+        });
+    </script>
+</body>
+</html>
+

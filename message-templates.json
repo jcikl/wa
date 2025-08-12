@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "问候模板",
+    "category": "greeting",
+    "template": "您好{{name}}！感谢您对{{company}}的关注。我们很高兴为您提供服务。",
+    "variables": ["name", "company"],
+    "description": "用于初次接触客户的友好问候",
+    "tags": ["问候", "初次接触"]
+  },
+  {
+    "id": "2",
+    "name": "产品介绍",
+    "category": "product",
+    "template": "{{name}}，您好！我们最新推出的产品具有以下特点：\n• 高效性能\n• 优质服务\n• 合理价格\n\n如需了解更多详情，请随时联系我们。",
+    "variables": ["name"],
+    "description": "介绍公司产品或服务",
+    "tags": ["产品", "介绍"]
+  },
+  {
+    "id": "3",
+    "name": "活动邀请",
+    "category": "event",
+    "template": "亲爱的{{name}}，\n\n我们诚挚邀请您参加{{company}}举办的特别活动！\n\n📅 日期：{{date}}\n📍 地点：待定\n🎯 主题：新产品发布会\n\n请回复确认是否参加，期待您的光临！",
+    "variables": ["name", "company", "date"],
+    "description": "邀请客户参加公司活动",
+    "tags": ["邀请", "活动"]
+  },
+  {
+    "id": "4",
+    "name": "跟进提醒",
+    "category": "followup",
+    "template": "{{name}}，您好！\n\n距离我们上次联系已经有一段时间了。想了解一下您最近的情况，以及是否有我们可以帮助的地方？\n\n期待您的回复！",
+    "variables": ["name"],
+    "description": "定期跟进客户关系",
+    "tags": ["跟进", "维护"]
+  },
+  {
+    "id": "5",
+    "name": "节日祝福",
+    "category": "festival",
+    "template": "{{name}}，{{festival}}快乐！\n\n在这个特别的日子里，{{company}}全体员工祝您节日愉快，万事如意！\n\n感谢您一直以来的支持与信任。",
+    "variables": ["name", "festival", "company"],
+    "description": "节日期间发送祝福",
+    "tags": ["祝福", "节日"]
+  },
+  {
+    "id": "6",
+    "name": "生日祝福",
+    "category": "birthday",
+    "template": "🎉 生日快乐，{{name}}！\n\n在这个特别的日子里，{{company}}祝您生日快乐，心想事成！\n\n感谢您选择我们，我们会继续努力为您提供更好的服务。",
+    "variables": ["name", "company"],
+    "description": "客户生日时发送祝福",
+    "tags": ["生日", "祝福"]
+  },
+  {
+    "id": "7",
+    "name": "感谢消息",
+    "category": "thanks",
+    "template": "{{name}}，您好！\n\n感谢您选择{{company}}，我们非常重视您的信任。\n\n如果您对我们的服务有任何建议或意见，请随时告诉我们，我们会不断改进。\n\n再次感谢您的支持！",
+    "variables": ["name", "company"],
+    "description": "感谢客户的支持",
+    "tags": ["感谢", "服务"]
+  },
+  {
+    "id": "8",
+    "name": "紧急通知",
+    "category": "urgent",
+    "template": "⚠️ 紧急通知\n\n{{name}}，您好！\n\n{{company}}有重要事项需要通知您，请尽快回复此消息或联系我们。\n\n谢谢您的配合！",
+    "variables": ["name", "company"],
+    "description": "发送紧急或重要通知",
+    "tags": ["紧急", "通知"]
+  }
+]
