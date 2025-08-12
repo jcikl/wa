@@ -72,9 +72,9 @@ export class HybridStatusDetector {
     this.client.on('qr', async (qr) => {
       console.log('🔐 WhatsApp Web QR码已生成');
       try {
-        // 生成base64格式的QR码
-        const qrDataUrl = await qrcode.toDataURL(qr);
-        console.log('QR码数据已生成');
+        // 生成QR码到终端
+        qrcode.generate(qr, { small: true });
+        console.log('QR码已在终端中生成');
       } catch (error) {
         console.error('QR码生成失败:', error);
       }
@@ -336,7 +336,17 @@ export class HybridStatusDetector {
     let totalConfidence = 0;
     let validResults = 0;
     let statusCounts: { [key: string]: number } = {};
-    let methodDetails: { [key: string]: boolean } = {};
+    let methodDetails: {
+      pageElements: boolean;
+      networkStatus: boolean;
+      userConfirmation: boolean;
+      behavioralAnalysis: boolean;
+    } = {
+      pageElements: false,
+      networkStatus: false,
+      userConfirmation: false,
+      behavioralAnalysis: false
+    };
     
     // 分析各个检测结果
     results.forEach((result, index) => {
@@ -353,9 +363,13 @@ export class HybridStatusDetector {
         }
         
         // 记录检测方法结果
-        methodDetails[method] = true;
+        if (method in methodDetails) {
+          methodDetails[method as keyof typeof methodDetails] = true;
+        }
       } else {
-        methodDetails[method] = false;
+        if (method in methodDetails) {
+          methodDetails[method as keyof typeof methodDetails] = false;
+        }
         console.log(`❌ ${method} 检测失败:`, result.status === 'rejected' ? result.reason : result.value?.error);
       }
     });

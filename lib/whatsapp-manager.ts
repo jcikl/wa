@@ -159,7 +159,7 @@ export class WhatsAppManager {
           onProgress: options.onProgress,
           onMessageSent: (contact, messageId) => {
             options.onMessageResult?.({
-              contactId: contact.id,
+              contactId: contact.id || contact.phone,
               success: true,
               messageId,
               timestamp: new Date()
@@ -167,7 +167,7 @@ export class WhatsAppManager {
           },
           onMessageFailed: (contact, error) => {
             options.onMessageResult?.({
-              contactId: contact.id,
+              contactId: contact.id || contact.phone,
               success: false,
               timestamp: new Date(),
               error
@@ -182,7 +182,7 @@ export class WhatsAppManager {
           onProgress: options.onProgress,
           onMessageSent: (contact, success) => {
             options.onMessageResult?.({
-              contactId: contact.id,
+              contactId: contact.id || contact.phone,
               success,
               timestamp: new Date(),
               error: success ? undefined : '发送失败'
@@ -209,7 +209,7 @@ export class WhatsAppManager {
   ): Promise<MessageResult> {
     try {
       if (this.currentType === 'business-api' && this.businessAPI) {
-        const response = await this.businessAPI.sendMediaMessage(mediaType, mediaUrl, caption)
+        const response = await this.businessAPI.sendMediaMessage(to, mediaType, mediaUrl, caption)
         return {
           contactId: to,
           success: true,

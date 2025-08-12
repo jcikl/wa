@@ -300,6 +300,46 @@ export function PyWhatKitManager() {
     }
   }, [toast, checkPythonEnvironment])
 
+  // 自动安装PyWhatKit
+  const autoSetupPyWhatKit = useCallback(async () => {
+    setIsLoading(true)
+    try {
+      toast({
+        title: "开始自动安装",
+        description: "正在自动检测系统并安装 PyWhatKit，请耐心等待...",
+      })
+
+      const response = await fetch('/api/pywhatkit/auto-setup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+
+      const data = await response.json()
+      
+      if (data.success) {
+        toast({
+          title: "自动安装完成",
+          description: `PyWhatKit 已在 ${data.platform} 平台上成功安装`,
+        })
+        
+        // 重新检查环境
+        await checkPythonEnvironment()
+      } else {
+        throw new Error(data.message || '自动安装失败')
+      }
+    } catch (error) {
+      toast({
+        title: "自动安装失败",
+        description: error instanceof Error ? error.message : '自动安装过程中出现错误',
+        variant: "destructive"
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }, [toast, checkPythonEnvironment])
+
   // 连接PyWhatKit
   const connectPyWhatKit = useCallback(async () => {
     setStatus(prev => ({ 
@@ -738,14 +778,29 @@ export function PyWhatKitManager() {
               </div>
               
               {!pythonEnv.pywhatkitInstalled && (
-                <div className="mt-3">
+                <div className="mt-3 space-y-2">
                   <Button 
                     onClick={installPyWhatKit} 
                     size="sm"
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-2 w-full"
                   >
                     <Code className="h-4 w-4" />
-                    安装 PyWhatKit
+                    手动安装 PyWhatKit
+                  </Button>
+                  
+                  <Button 
+                    onClick={autoSetupPyWhatKit} 
+                    size="sm"
+                    variant="outline"
+                    className="flex items-center gap-2 w-full"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Zap className="h-4 w-4" />
+                    )}
+                    自动安装 PyWhatKit
                   </Button>
                 </div>
               )}

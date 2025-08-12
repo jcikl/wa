@@ -137,9 +137,9 @@ async function simulateSending(records: SendRecord[], config: any) {
     
     // 模拟发送结果（90%成功率）
     const isSuccess = Math.random() > 0.1
-    const updatedRecord = {
+    const updatedRecord: SendRecord = {
       ...record,
-      status: isSuccess ? 'success' : 'failed',
+      status: isSuccess ? 'success' as const : 'failed' as const,
       errorMessage: isSuccess ? undefined : '网络连接超时',
       sendTime: new Date().toISOString()
     }
